@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-card">
+      <div>
+        <p class="eyebrow">Budget Bloom</p>
+        <h1>Deine stylische Budget-App</h1>
+        <p class="hero-copy">Trage Einnahmen und Ausgaben ein und behalte in einem Blick dein Gesamtguthaben sowie die Verteilung zwischen Bargeld und Bankkonto im Auge.</p>
+      </div>
+      <div class="hero-glow"></div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Live-Übersicht</p>
+            <h2>Dein Budget-Kreis</h2>
+          </div>
+          <span class="status-pill" id="savingsRate">0% Sparquote</span>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="donut-chart" id="donutChart" aria-label="Budget Verteilung">
+            <div class="donut-inner">
+              <span>Gesamt</span>
+              <strong id="totalBalance">0,00 €</strong>
+              <small id="availableText">0,00 € verfügbar</small>
+            </div>
+          </div>
+
+          <div class="legend-grid">
+            <article class="legend-card cash">
+              <span class="legend-dot"></span>
+              <div>
+                <p>Bargeld</p>
+                <strong id="cashBalance">0,00 €</strong>
+              </div>
+            </article>
+            <article class="legend-card bank">
+              <span class="legend-dot"></span>
+              <div>
+                <p>Bankkonto</p>
+                <strong id="bankBalance">0,00 €</strong>
+              </div>
+            </article>
+            <article class="legend-card spent">
+              <span class="legend-dot"></span>
+              <div>
+                <p>Ausgaben</p>
+                <strong id="expenseTotal">0,00 €</strong>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="summary-cards">
+          <article>
+            <span>Einnahmen</span>
+            <strong id="incomeTotal">0,00 €</strong>
+          </article>
+          <article>
+            <span>Ausgaben</span>
+            <strong id="expenseFooter">0,00 €</strong>
+          </article>
+          <article>
+            <span>Netto</span>
+            <strong id="netTotal">0,00 €</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Neuer Eintrag</p>
+            <h2>Einnahme oder Ausgabe</h2>
+          </div>
+        </div>
+
+        <form id="entryForm" class="entry-form">
+          <label>
+            Beschreibung
+            <input type="text" id="description" placeholder="z. B. Gehalt, Miete, Supermarkt" required />
+          </label>
+
+          <div class="field-row">
+            <label>
+              Betrag
+              <input type="number" id="amount" min="0.01" step="0.01" placeholder="0,00" required />
+            </label>
+            <label>
+              Typ
+              <select id="entryType">
+                <option value="income">Einnahme</option>
+                <option value="expense">Ausgabe</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label>
+              Konto
+              <select id="accountType">
+                <option value="bank">Bankkonto</option>
+                <option value="cash">Bargeld</option>
+              </select>
+            </label>
+            <label>
+              Kategorie
+              <input type="text" id="category" placeholder="z. B. Wohnen, Freizeit" required />
+            </label>
+          </div>
+
+          <button type="submit">Eintrag speichern</button>
+        </form>
+      </section>
+
+      <section class="panel transactions-panel full-width">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Verlauf</p>
+            <h2>Letzte Buchungen</h2>
+          </div>
+          <button id="resetButton" class="secondary-btn" type="button">Alle löschen</button>
+        </div>
+
+        <div class="transactions-list" id="transactionsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
